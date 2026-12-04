@@ -329,6 +329,7 @@ P.forEach(p=>p.idx=norm(p.titre+' '+(p.court||'')+' '+(p.mots||'')+' '+txt(p.htm
 /* ---------------------------------------------------------------- menu */
 let camp='tous';
 try{camp=localStorage.getItem('bocageCamp')||'tous'}catch(e){}
+{const q=new URLSearchParams(location.search).get('camp');if(q==='de'||q==='us'||q==='tous'){camp=q;try{localStorage.setItem('bocageCamp',q)}catch(e){}}}
 const menu=()=>{
  const q=norm($('q').value.trim());
  let n=0;
