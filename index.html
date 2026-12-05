@@ -7,12 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Jost:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE  manuel de référence d'un serveur RP sérieux : sobre, dense, précis, lu en jeu comme hors jeu
-   IDEA   la Schreibstube de BOCAGE : classeur de service tapé à la machine, rangé par onglets, sur fond nuit
-   PICTURE l'ordre de bataille des deux camps en page d'accueil, puis une fiche par unité
-   COLOUR nuit #0b0b0a, crème #e1d4be, ambre #d7af73, rouge sourd #dc7864, gris #8a8170, feldgrau #8d9478 et olive #a89a6a pour les camps
-   TYPE   Special Elite pour titres et noms d'époque, Jost pour le texte, la navigation et les intitulés
-   LAYOUT menu des catégories à gauche, page au centre, sommaire de la page à droite au-dessus de 1240px ; tiroir sur téléphone */
+
 :root{color-scheme:dark;--bg:#0b0b0a;--bg2:#12110f;--bg3:#191815;--ink:#e1d4be;--doux:#cbbfa8;--ambre:#d7af73;--ambre2:#f0c88c;--rouge:#dc7864;--gris:#8a8170;--trait:#2a2823;--de:#9aa184;--us:#b7a873}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -74,7 +69,7 @@ code{font-family:"Special Elite",monospace;color:var(--ambre);font-size:15.5px;w
 .carte:hover{border-color:#5d5442;background:rgba(28,26,22,.8)}
 .carte b{font:400 19px "Special Elite",monospace;display:block;line-height:1.25}
 .carte span{color:var(--gris);font-size:14px;display:block;margin-top:3px}
-/* ordre de bataille */
+
 .odb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);margin:8px 0 10px}
 .odb .camp>h2{margin:10px 0 0}
 .odb .ss{color:var(--gris);font-size:14.5px;margin-bottom:6px}
@@ -85,14 +80,14 @@ code{font-family:"Special Elite",monospace;color:var(--ambre);font-size:15.5px;w
 .u b{font:400 19.5px "Special Elite",monospace;line-height:1.25}
 .u small{grid-column:1;color:var(--gris);font-size:14px;line-height:1.35}
 .u i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal}
-/* fiche d'unité */
+
 .fiche{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px 40px;margin-top:8px}
 .etat{background:rgba(18,17,15,.62);backdrop-filter:blur(6px);border:1px solid var(--trait);border-radius:5px;padding:14px 16px;align-self:start}
 .etat dl{margin:0;display:grid;gap:2px}
 .etat dt{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ambre);margin-top:10px}
 .etat dt:first-child{margin-top:0}
 .etat dd{margin:0;font-size:15px}
-/* justice */
+
 .route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:22px 0 10px;position:relative}
 .route::before{content:"";position:absolute;left:3%;right:6%;top:18px;height:3px;background:linear-gradient(90deg,var(--ambre),var(--rouge))}
 .et{position:relative;padding-right:12px}
@@ -159,7 +154,6 @@ const m=s=>`<span class="m">${esc(s)}</span>`;
 const tg=c=>c==='de'?'<span class="tag t-de">Wehrmacht</span>':c==='us'?'<span class="tag t-us">US Army</span>':'';
 const K=k=>`<span class="cle">${k}</span>`;
 
-/* ---------------------------------------------------------------- données */
 const U=[
  {id:'gr916',camp:'de',role:'Combat',court:'GR 916',nom:'Grenadier-Regiment 916',cre:1,txt:'L\'infanterie de la 352. Infanterie-Division, et le gros des effectifs allemands. Tous les postes de combat y sont ouverts : fusiliers, mitrailleurs, tireurs d\'élite, antichars, radios, chefs de groupe et de section.',tenue:'Tenue d\'infanterie M40 ; sous-officiers en M40 à galons ; officiers en vareuse d\'officier.',grades:'Grenadier et Obergrenadier pour les deux premiers grades (nom de l\'infanterie depuis octobre 1942), puis l\'échelle de la Heer.'},
  {id:'fus352',camp:'de',role:'Combat',court:'Füs.Btl. 352',nom:'Füsilier-Bataillon 352',cre:1,txt:'Le bataillon de reconnaissance de la division, à pied et à vélo : éclairer, couvrir, tenir les flancs, renforcer là où ça casse.',tenue:'Tenue d\'infanterie M40.',grades:'Füsilier, Oberfüsilier, puis l\'échelle de la Heer.'},
@@ -186,19 +180,18 @@ const PU=[['Rifleman','fusilier','-','Le fusilier du groupe. M1 Garand.'],['Squa
 const Q=[['Tir au fusil','Schützenschnur, 1re à 3e Stufe','Marksman, Sharpshooter, Expert','Trois niveaux, gagnés au stand de tir. Le 2e ouvre le G 41 / G 43, le 3e le tireur d\'élite.'],['Mitrailleuse','MG-Schütze','Machine Gunner','Servir une MG 34, MG 42 ou M1919.'],['Fusil-mitrailleur','-','Automatic Rifleman (BAR)','Tireur au BAR, un par groupe. Côté américain seulement.'],['Tireur d\'élite','Scharfschütze','Sniper','Fusil à lunette. Demande le 3e niveau de tir.'],['Soins','Sanitäter','Medical Aidman','Trousse d\'infirmier : soigner et relever les blessés.'],['Radio','Funker','Radio Operator','Transmissions : radio, téléphone de campagne.'],['Observateur d\'artillerie','Vorgeschobener Beobachter','Forward Observer','Demander et régler le tir de la batterie. Les officiers le peuvent aussi.'],['Antichar','Panzernahbekämpfung','Rocket Launcher','Panzerschreck, Panzerfaust, bazooka.'],['Génie','Pionier','Combat Engineer','Poser et relever les mines. D\'office au Pi.Btl. 352 et au 4th Engr. C. Bn.'],['Permis moto','Führerschein Klasse 1','Motorcycle Operator','Conduire une moto.'],['Permis véhicule léger','Führerschein Klasse 3','Light Vehicle Operator (¼-ton)','Kübelwagen, Schwimmwagen, Jeep.'],['Permis camion','Führerschein Klasse 2','Truck Operator (2½-ton)','Opel Blitz, GMC.'],['Pilote de char','Panzerfahrer','Tank Driver','Conduire un blindé.'],['Interprète','Dolmetscher','Interpreter','Comprendre et parler la langue de l\'autre armée. D\'office à la GFP et au CIC.'],['Instructeur','Ausbilder','Instructor','Former les autres aux qualifications qu\'on possède. Sous-officiers et officiers ; seul un officier la donne.']];
 const GLO=[['AOK 7','Armeeoberkommando 7, la 7e armée allemande, qui défend la Normandie.'],['Ausbilder / Instructor','Instructeur : forme les autres aux qualifications qu\'il possède.'],['Dotation','Ce que reçoit un poste au râtelier : arme, chargeurs, grenades. On complète jusqu\'à la dotation, jamais au-delà.'],['Feldgendarmerie','Police militaire allemande en uniforme. À ne pas confondre avec la Gendarmerie française.'],['Gerichtsherr','Le général qui convoque le tribunal et confirme les peines de mort. Joué par le staff.'],['GFP','Geheime Feldpolizei, la police secrète de l\'armée allemande.'],['CIC','Counter Intelligence Corps, le contre-espionnage de l\'armée américaine.'],['JAGD','Judge Advocate General\'s Department : les juristes militaires américains.'],['MC','Medical Corps : les officiers médecins américains.'],['Orderly Room','Bureau de la compagnie américaine, où sont rangés les dossiers.'],['Pay Record','Le livret du soldat américain (W.D. A.G.O. Form 28).'],['Râtelier','Meuble de la caserne où l\'on choisit son poste et perçoit son arme.'],['Schreibstube','Bureau de la compagnie allemande, où sont rangés les dossiers (Wehrpass).'],['Soldbuch','Le livret du soldat allemand, porté sur soi.'],['Special Agent','Agent du CIC, au grade caché.'],['Spieß / First Sergeant','Le sous-officier qui tient la discipline et l\'administration de la compagnie.'],['Truppensonderdienst','Corps des officiers spécialistes de la Wehrmacht, dont les juges depuis mai 1944.'],['Wehrpass / Service Record','Le dossier complet du soldat, gardé à la caserne.'],['Battalion Aid Station / Truppenverbandplatz','Le poste de secours du bataillon, premier soin après l\'infirmier.'],['Essenträger / marmite can','Récipient isolé, porté à dos, pour monter la soupe chaude au front.'],['Feldpost / V-Mail','La poste aux armées. La V-Mail américaine était photographiée en microfilm pour traverser l\'Atlantique.'],['Parole / Challenge','Le mot de passe du jour des sentinelles.'],['S-Mine','Mine bondissante allemande ; les GI l\'appelaient « Bouncing Betty ».'],['Verwundetenzettel / Emergency Medical Tag','La fiche attachée au blessé : heure, blessures, soins.'],['Vorgeschobener Beobachter / Forward Observer','L\'observateur avancé qui règle le tir de l\'artillerie.'],['Wehrsold','La solde du soldat allemand, payée par décade.']];
 
-/* ---------------------------------------------------------------- insignes (dessinés, d'après les règles de 1944) */
 const SV=(vb,c)=>`<span class="ins" aria-hidden="true"><svg viewBox="${vb}">${c}</svg></span>`;
 const ARG='#d9dcdf',OR_='#d6aa4a',FG='#4b5143',WF='#eeeae0';
 const pip=(x,y,c=ARG,t=3.2)=>`<rect x="${x-t}" y="${y-t}" width="${2*t}" height="${2*t}" transform="rotate(45 ${x} ${y})" fill="${c}" stroke="#0b0b0a" stroke-width=".6"/>`;
 const sangle=(inner)=>`<path d="M12,46 L12,9 Q23,0 34,9 L34,46 Z" fill="${FG}" stroke="${WF}" stroke-width="1.6"/>${inner}`;
 const insDE=i=>{
- // troupe : galons de manche gauche (Oberschütze : pastille ; Gefreiter : 1 Winkel ; Obergefreiter : 2 ; Stabsgefreiter : 2 + étoile)
+
  if(i===0)return SV('0 0 46 46',sangle(''));
  if(i===1)return SV('0 0 46 46',`<circle cx="23" cy="23" r="13" fill="${FG}" stroke="#2b2e26" stroke-width="1"/>${pip(23,23,ARG,4)}`);
  if(i<=4){const n=i===2?1:2;let c=`<path d="M4,6 L23,30 L42,6 Z" fill="${FG}" opacity=".9"/>`;for(let k=0;k<n;k++)c+=`<path d="M8,${8+k*7} L23,${27+k*7} L38,${8+k*7}" fill="none" stroke="${ARG}" stroke-width="3.6" stroke-linejoin="miter"/>`;if(i===4)c+=pip(23,4,ARG,3.4);return SV('0 0 46 46',c);}
- // sous-officiers : patte d'épaule à galon (Tresse), étoiles (pips)
+
  if(i<=9){const ferme=i>=6;let c=sangle(`<path d="M15.5,46 L15.5,10.5 Q23,4 30.5,10.5 L30.5,46" fill="none" stroke="${ARG}" stroke-width="3"/>${ferme?`<path d="M15.5,42.5 L30.5,42.5" stroke="${ARG}" stroke-width="3"/>`:''}`);const np=Math.max(0,i-6);[[23,30],[23,21],[23,12]].slice(0,np).forEach(([x,y])=>c+=pip(x,y));return SV('0 0 46 46',c);}
- // officiers : cordons plats (Lt à Hptm) ou tressés (Maj à Oberst), étoiles dorées
+
  const sup=i>=13,np=sup?i-13:i-10;
  let c=`<path d="M12,46 L12,9 Q23,0 34,9 L34,46 Z" fill="${WF}"/><path d="M13.6,46 L13.6,9.6 Q23,2 32.4,9.6 L32.4,46 Z" fill="${ARG}"/>`;
  if(!sup){for(let x=16.5;x<31;x+=3.3)c+=`<path d="M${x},46 L${x},10" stroke="#9ea2a6" stroke-width=".9"/>`;}
@@ -217,7 +210,6 @@ const feuille=col=>SV('0 0 46 46',`<path d="M23,4 C30,9 36,15 34,24 C38,26 37,32
 const aigle=SV('0 0 46 46',`<path d="M23,12 c2,-4 6,-4 6,0 c0,2 -2,3 -3,4 l2,3 c6,-6 14,-9 17,-8 c-1,4 -5,9 -11,12 c3,0 5,1 6,2 c-4,2 -8,2 -11,1 l1,5 l3,4 l-5,-1 l-2,3 l-2,-3 l-5,1 l3,-4 l1,-5 c-3,1 -7,1 -11,-1 c1,-1 3,-2 6,-2 c-6,-3 -10,-8 -11,-12 c3,-1 11,2 17,8 l2,-3 c-1,-1 -3,-2 -3,-4 Z" fill="${ARG}" stroke="#0b0b0a" stroke-width=".8"/>`);
 const insUS=i=>[SV('0 0 46 46',`<rect x="3" y="0" width="40" height="46" rx="4" fill="${OD}" opacity=".35"/><text x="23" y="28" text-anchor="middle" font-family="Jost,sans-serif" font-size="11" fill="#8a8170">aucun</text>`),chev(1),chev(2,0,true),chev(2),chev(3,0,true),chev(3),chev(3,1,true),chev(3,1),chev(3,2),chev(3,3),chev(3,2,false,true),barre(1,OR_),barre(1,ARG),barre(2,ARG),feuille(OR_),feuille(ARG),aigle][i];
 
-/* ---------------------------------------------------------------- pages */
 const odb=()=>`<div class="odb">${['de','us'].map(c=>`<div class="camp ${c}"><h2>${c==='de'?'Wehrmacht':'US Army'}</h2><div class="ss">${c==='de'?'352. Infanterie-Division et renforts':'4th Infantry Division et renforts'}</div>${['Combat','Soutien','Police','Justice'].map(r=>`<div class="role"><span class="lab">${r}</span>${U.filter(u=>u.camp===c&&u.role===r).map(u=>`<a class="u" href="#u-${u.id}"><b>${esc(u.court)}</b><small>${esc(u.nom)}</small><i>${u.cre?'<span class="tag t-cr">création</span>':'<span class="tag t-mu">mutation</span>'}</i></a>`).join('')}</div>`).join('')}</div>`).join('')}</div>`;
 const ficheU=u=>({id:'u-'+u.id,cat:'Les unités',sub:u.role,titre:u.court,camp:u.camp,court:u.court,mots:u.nom+' '+u.grades,html:`<p class="lead">${esc(u.nom)} ${tg(u.camp)}</p><div class="fiche"><div><h2 style="margin-top:0">Rôle</h2><p>${esc(u.txt)}</p><h2>Grades</h2><p>${esc(u.grades)}</p><h2>Tenue</h2><p>${esc(u.tenue)}</p></div><div class="etat"><dl><dt>Camp</dt><dd>${u.camp==='de'?'Wehrmacht':'US Army'}</dd><dt>Catégorie</dt><dd>${u.role}</dd><dt>Y entrer</dt><dd>${u.cre?'Fiche d\'engagement, à la création du personnage.':(u.role==='Justice'?'Par mutation, décidée par le président du tribunal.':'Par mutation, décidée par un chef de corps (Major et au-dessus).')}</dd><dt>Postes</dt><dd>${u.id==='san352'||u.id==='med4'?'Infirmier ou officier.':(u.role==='Combat'||u.role==='Soutien'?'Tous les postes de combat.':'Poste de fusilier ou d\'officier ; le service se fait par les pouvoirs de l\'unité.')}</dd></dl></div></div>`});
 const units=r=>`<div class="grille">${U.filter(u=>u.role===r).map(u=>`<a class="carte ${u.camp}" href="#u-${u.id}"><b>${esc(u.court)}</b><span>${esc(u.nom)}</span><span>${u.camp==='de'?'Wehrmacht':'US Army'} · ${u.cre?'création':'mutation'}</span></a>`).join('')}</div>`;
@@ -375,7 +367,6 @@ const txt=h=>h.replace(/<[^>]+>/g,' ').toLowerCase();
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 P.forEach(p=>p.idx=norm(p.titre+' '+(p.court||'')+' '+(p.mots||'')+' '+txt(p.html)));
 
-/* ---------------------------------------------------------------- menu */
 let camp='tous';
 try{camp=localStorage.getItem('bocageCamp')||'tous'}catch(e){}
 {const q=new URLSearchParams(location.search).get('camp');if(q==='de'||q==='us'||q==='tous'){camp=q;try{localStorage.setItem('bocageCamp',q)}catch(e){}}}
@@ -392,7 +383,6 @@ const menu=()=>{
 const marquer=()=>{const id=(location.hash||'#accueil').slice(1);document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('on',a.dataset.id===id||(id.startsWith('u-')&&a.dataset.id==='r-'+(byId[id]?.sub||'').toLowerCase())))};
 const setCamp=c=>{camp=c;try{localStorage.setItem('bocageCamp',c)}catch(e){}document.body.dataset.campCache=c==='tous'?'':(c==='de'?'us':'de');['tous','de','us'].forEach(k=>$('c-'+k).setAttribute('aria-pressed',k===c));menu()};
 
-/* ---------------------------------------------------------------- page */
 const ordre=P.filter(p=>!p.id.startsWith('u-'));
 const FONDS={'Bienvenue':'accueil','Les unités':'unites','Au combat':'unites','Hiérarchie':'hierarchie','Métiers':'metiers','Vie du soldat':'vie','Justice':'justice','Police':'police','Référence':'reference'};
 let fondActuel='',fondA=true;
